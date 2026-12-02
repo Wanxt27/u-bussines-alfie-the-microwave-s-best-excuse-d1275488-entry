@@ -19,6 +19,8 @@ const OUTPUT_PATH = join(OUTPUT_DIR, "entry.txt");
 const MAX_CHARS = 280;
 
 // The gate the bounty seals: one line, 1-280 characters, real text.
+// Characters are counted as code points, the way the sealed scorer
+// counts them.
 function checkLine(line: string, where: string): void {
   const chars = [...line].length;
   if (chars < 1 || chars > MAX_CHARS) {
@@ -34,6 +36,17 @@ function checkLine(line: string, where: string): void {
   }
   if (line !== line.trim()) {
     throw new Error(`${where}: line must not start or end with whitespace`);
+  }
+  if (!line.toLowerCase().includes("spinning")) {
+    throw new Error(`${where}: line must keep the spinning plate alibi`);
+  }
+  if (!line.toLowerCase().includes("heating element")) {
+    throw new Error(
+      `${where}: line must keep its deadpan part-blaming angle`,
+    );
+  }
+  if (!line.toLowerCase().includes("plate")) {
+    throw new Error(`${where}: line must keep the plate turning`);
   }
 }
 

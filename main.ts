@@ -48,6 +48,14 @@ function checkLine(line: string, where: string): void {
   if (!line.toLowerCase().includes("plate")) {
     throw new Error(`${where}: line must keep the plate turning`);
   }
+  if (!line.startsWith("I've been")) {
+    throw new Error(
+      `${where}: line must speak in the appliance's own first-person voice`,
+    );
+  }
+  if (!line.toLowerCase().includes("nobody told the food")) {
+    throw new Error(`${where}: line must keep its cold-food punchline`);
+  }
 }
 
 checkLine(EXCUSE, "entry");
